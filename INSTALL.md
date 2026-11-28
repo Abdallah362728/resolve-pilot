@@ -7,8 +7,13 @@ ResolvePilot lets Claude edit, grade and render videos in **DaVinci Resolve**, b
 ## 1. Install the prerequisites
 
 ### a) DaVinci Resolve
-Download it from the official site and install it. The free version is fine:
-https://www.blackmagicdesign.com/products/davinciresolve
+The free version is fine, but install **version 21.1.1, not the newest one**. Resolve 21.2 and newer block the connection this plugin uses on the free edition.
+
+1. Open https://www.blackmagicdesign.com/support
+2. Under *Latest Downloads*, find **DaVinci Resolve 21.1.1 Update** and pick your system.
+3. Click **Download only** (no registration needed) and install it.
+
+When Resolve later offers an update, decline it. Studio users can use any version (see step 3).
 
 Open it once, finish the first-run wizard, then close it.
 
@@ -99,6 +104,7 @@ Claude can check its own work by exporting frames and looking at them.
 | Problem | Fix |
 |---|---|
 | Claude says **"NOT CONNECTED"** | Resolve must be running **with a project open**. Then run `/resolve-pilot:setup`, or use F6 and paste the line. |
+| Claude says the bridge is **blocked**, or the Console shows `attempt to call global 'dofile'` | You have Resolve 21.2 or newer on the free edition. Uninstall it and install 21.1.1 (step 1a). Your projects stay in place, but export important ones first. |
 | Plugin tools don't appear | Run `uv --version` in a terminal. If that fails, install uv (step 1c) and restart Claude. |
 | macOS: uv isn't found when Claude is started from the Dock | In the plugin's `.mcp.json`, replace `"command": "uv"` with uv's full path (`which uv`). |
 | macOS: automatic start fails | Give the app that runs Claude (Terminal / Claude) **Accessibility** permission: System Settings → Privacy & Security → Accessibility. Or use F6 and paste the line. |

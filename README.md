@@ -36,7 +36,10 @@ Claude Code ──MCP/stdio──► server/mcp_server.py ──localhost TCP─
 
 ## Requirements
 
-- DaVinci Resolve 18.5 or newer (tested on **21.1.1 free**, Windows 11). The free version is at https://www.blackmagicdesign.com/products/davinciresolve
+- DaVinci Resolve 18.5 up to **21.1.1** on the free edition (tested on 21.1.1 free, Windows 11).
+  - **Do not use Resolve 21.2 or newer on the free edition.** 21.2 removed scripting access from the Console, so the bridge cannot start. `resolve_status` tells you when this is the case.
+  - Get 21.1.1 from https://www.blackmagicdesign.com/support (under *Latest Downloads*, pick "DaVinci Resolve 21.1.1 Update"), and decline Resolve's update offers.
+  - Studio is not affected when it uses external scripting (see below).
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), which launches the stdlib-only Python server (Python ≥ 3.8; uv downloads one if needed).
   - Windows: `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`
   - macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
@@ -137,7 +140,7 @@ python tests/e2e_test.py --keep      # keep the scratch project for inspection
 uv run --python 3.8 tests/e2e_test.py  # check Python 3.8 compatibility
 ```
 
-The suite exercises every tool against a live Resolve: 147 checks. It covers editing, color, Fusion, interchange formats and rendering, and verifies output files.
+The suite exercises every tool against a live Resolve: 149 checks. It covers editing, color, Fusion, interchange formats and rendering, and verifies output files.
 
 ## License
 

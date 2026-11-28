@@ -11,6 +11,7 @@ Call `resolve_status`, then act on what it reports:
 - **Resolve not running**: call `resolve_launch`, then ask the user to open, or let you create, a project. The bridge needs the main window with a project open, not the Project Manager.
 - **Running but not connected**: call `resolve_start_bridge`. It opens Resolve's Console (F6) and types one `dofile(...)` line. It is needed once per Resolve session.
   - If it fails (focus could not be taken, Accessibility permission on macOS, or missing xdotool on Linux), give the user the returned `console_command`. They press F6 in Resolve, paste it and press Enter. Next session it's F6, Up-arrow, Enter.
+- **`bridge_blocked: true`**: the installed Resolve is 21.2 or newer, which blocks the Console bridge on the free edition. Don't retry. Tell the user to install Resolve 21.1.1 (INSTALL.md step 1a), or to use Studio's external scripting.
 - **Studio users** may instead enable *Preferences → System → General → External scripting using: Local*. No bridge is needed then.
 
 Why the Console? On the free edition, Scripts-menu scripts run sandboxed without network access, while the interactive Console is allowed. The bridge then serves the scripting API on 127.0.0.1 only, protected by a token.

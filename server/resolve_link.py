@@ -90,6 +90,39 @@ def resolve_paths():
     }
 
 
+BRIDGE_BLOCKED_NOTE = (
+    "DaVinci Resolve 21.2 removed scripting access from its Console (no dofile/ffi), so the ResolvePilot bridge "
+    "cannot start on the free edition. Fix: install DaVinci Resolve 21.1.1 instead (blackmagicdesign.com/support, "
+    "older versions are listed under Latest Downloads) and decline update offers. Resolve Studio is not affected "
+    "when Preferences > System > General > External scripting using is set to Local.")
+
+
+def installed_version():
+    """Version of the installed Resolve as a tuple such as (21, 1, 1, 10), or None when it can't be read."""
+    try:
+        exe = resolve_paths()["executable"]
+        if system_name() == "windows":
+            out = subprocess.run(
+                ["powershell", "-NoProfile", "-Command", "(Get-Item -LiteralPath $env:RP_EXE).VersionInfo.ProductVersion"],
+                capture_output=True, text=True, timeout=15, env=dict(os.environ, RP_EXE=exe)).stdout
+        elif system_name() == "mac":
+            import plistlib
+            with open(os.path.join(exe, "Contents", "Info.plist"), "rb") as fh:
+                out = plistlib.load(fh).get("CFBundleShortVersionString", "")
+        else:
+            return None
+        nums = tuple(int(n) for n in out.strip().split(".") if n.isdigit())
+        return nums or None
+    except Exception:
+        return None
+
+
+def bridge_blocked():
+    """True when the installed Resolve is known to sandbox the Console (21.2 and newer)."""
+    v = installed_version()
+    return bool(v) and v[:2] >= (21, 2)
+
+
 def bridge_install_path(scripts_dir=None):
     base = scripts_dir or resolve_paths()["user_scripts_dir"]
     return os.path.join(base, "Utility", os.path.basename(BRIDGE_SRC))
@@ -468,6 +501,8 @@ def not_connected_help():
     steps = []
     if running is False:
         steps.append("DaVinci Resolve is not running: start it (tool resolve_launch) and open a project.")
+    if bridge_blocked():
+        steps.append(BRIDGE_BLOCKED_NOTE)
     if not os.path.exists(bridge_install_path()):
         steps.append("Install the bridge script (tool resolve_install_bridge), then restart Resolve.")
     steps.append("Start the bridge: call the resolve_start_bridge tool (types one line into Resolve's Console), or "

@@ -267,7 +267,8 @@ def start_bridge(bridge_path, wait_for_state, timeout=15.0):
                 return res
             time.sleep(0.5)
         res["ok"] = False
-        res["error"] = "command was typed but the bridge did not report in; check the Console for errors"
+        res["error"] = ("command was typed but the bridge did not report in; check the Console for errors. "
+                        "Resolve 21.2 and newer block the bridge on the free edition: use Resolve 21.1.1")
     res["manual_steps"] = ("In Resolve press F6 (Workspace > Console), paste the console_command line, press Enter. "
                            "Next time just press F6, Up-arrow, Enter.")
     return res

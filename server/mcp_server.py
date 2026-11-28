@@ -23,7 +23,7 @@ from resolve_ops import OpError  # noqa: E402
 from ai_tools import AIToolError  # noqa: E402
 
 SERVER_NAME = "resolve-pilot"
-SERVER_VERSION = "1.3.0"
+SERVER_VERSION = "1.3.1"
 LINK = ResolveLink()
 
 # ---------------------------------------------------------------------------
@@ -96,6 +96,7 @@ def h_status(args):
         out["help"] = str(e)
         out["bridge_installed"] = os.path.exists(resolve_link.bridge_install_path())
         out["resolve_installed"] = os.path.exists(resolve_link.resolve_paths()["executable"])
+        out["bridge_blocked"] = resolve_link.bridge_blocked()
     return out
 
 
@@ -124,6 +125,8 @@ def h_start_bridge(args):
         return {"ok": True, "note": "bridge already running"}
     if not resolve_link.resolve_running():
         return {"ok": False, "error": "DaVinci Resolve is not running (use resolve_launch, then open a project)"}
+    if resolve_link.bridge_blocked():  # typing into the Console would only produce a Lua error
+        return {"ok": False, "error": resolve_link.BRIDGE_BLOCKED_NOTE}
     inst = resolve_link.install_bridge()
     res = autostart.start_bridge(resolve_link.bridge_install_path(), resolve_link.bridge_alive,
                                  float(args.get("timeout", 15)))
