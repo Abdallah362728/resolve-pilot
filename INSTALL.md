@@ -2,6 +2,8 @@
 
 ResolvePilot lets Claude edit, grade and render videos in **DaVinci Resolve**, both the free edition and Studio. Setup takes about 10 minutes, once per computer.
 
+> **Easiest way (Windows):** download [SETUP-WITH-CLAUDE.md](SETUP-WITH-CLAUDE.md), give it to Claude Code and say *"Follow this file and set everything up for me."* Claude checks your computer and does the steps below for you.
+
 ---
 
 ## 1. Install the prerequisites
